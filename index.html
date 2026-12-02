@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reunión de Apoderados · 3°E Instalaciones Sanitarias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c2533;--soft:#4a5566;--navy:#13243A;--teal:#2bb3a6;--blue:#2a74c4;--deep:#1f4f8f;--coral:#d9643a;--orange:#eaa25d;--red:#d64541;--green:#2A8C61;--glass:rgba(255,255,255,.9)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0f1b2b;overflow:hidden;font-family:'Inter',system-ui,sans-serif;color:var(--ink)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1600px;height:900px;position:relative;flex:none;transform-origin:center}
+.slide{position:absolute;inset:0;overflow:hidden;display:none}
+.slide.active{display:block;animation:fadeS .45s ease}
+@keyframes fadeS{from{opacity:0}to{opacity:1}}
+.slide::before{content:"";position:absolute;inset:0;z-index:0;background:var(--bg)}
+.slide::after{content:"";position:absolute;inset:0;z-index:0;opacity:.18;pointer-events:none;
+ background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px);background-size:48px 48px}
+.slide>*{position:relative;z-index:1}
+.g1{--bg:linear-gradient(115deg,#13243A 0%,#1f4f8f 45%,#2a8fcf 75%,#2bb3a6 100%)}
+.g2{--bg:radial-gradient(ellipse at 15% 20%,#e7a46a 0%,transparent 55%),radial-gradient(ellipse at 90% 85%,#1f68b5 0%,transparent 60%),linear-gradient(135deg,#d06a45,#9fcfc4 55%,#2f8ccc)}
+.g3{--bg:radial-gradient(ellipse at 85% 15%,#e9b27a 0%,transparent 50%),radial-gradient(ellipse at 10% 90%,#c45535 0%,transparent 55%),linear-gradient(160deg,#e3995b,#7cc3bf 55%,#2a78c0)}
+.g4{--bg:linear-gradient(100deg,#f1d2b3 0%,#eab184 22%,#a6d1c8 55%,#3b9fcf 80%,#1c5aa6 100%)}
+.g5{--bg:radial-gradient(ellipse at 50% 120%,#1f62b0 0%,transparent 60%),linear-gradient(120deg,#2A8C61,#6fbcbd 40%,#2a74c4 75%,#13243A)}
+.abs{position:absolute}
+.glass{background:var(--glass);border-radius:28px;box-shadow:0 22px 50px rgba(18,35,70,.28);border:1.5px solid rgba(255,255,255,.95)}
+.pill{background:#fff;border-radius:14px;box-shadow:0 8px 20px rgba(18,35,70,.18);padding:12px 18px}
+h2.t{position:absolute;left:70px;top:44px;right:70px;font-weight:300;font-size:52px;line-height:1.1;letter-spacing:-.5px;color:#1c2533}
+h2.t b{font-weight:800}
+h2.t small{display:block;font-size:16px;font-weight:700;letter-spacing:3px;color:var(--deep);margin-bottom:8px;text-transform:uppercase}
+h2.t.w{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.25)}h2.t.w small{color:#d9fff8}
+.ic{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,#eef4f8 60%,#d5e3ee 100%);box-shadow:0 10px 24px rgba(18,35,70,.3),inset 0 -4px 10px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;flex:none}
+.ic img{width:58%;height:58%;object-fit:contain}
+.a{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;transition-delay:calc(var(--d,0)*110ms)}
+.slide.active .a{opacity:1;transform:none}
+.bub{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.15) 60%,transparent);animation:rise linear infinite;z-index:0;pointer-events:none}
+@keyframes rise{from{transform:translateY(0);opacity:0}10%{opacity:.8}to{transform:translateY(-1000px);opacity:0}}
+[contenteditable]{outline:none;border-radius:6px;transition:background .2s}
+[contenteditable]:hover{background:rgba(42,116,196,.08)}
+[contenteditable]:focus{background:rgba(43,179,166,.15);box-shadow:0 0 0 2px var(--teal)}
+.hint{color:#fff;font-size:15px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.foot{position:absolute;left:70px;bottom:22px;display:flex;align-items:center;gap:10px;color:#fff;font-size:13px;font-weight:600;letter-spacing:1.5px;text-shadow:0 1px 4px rgba(0,0,0,.4);z-index:2}
+.foot img{height:30px}
+
+#brand{position:absolute;right:16px;top:12px;height:78px;z-index:30;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35));opacity:.95;transition:opacity .4s,transform .4s;pointer-events:none}
+#brand.hide{opacity:0;transform:scale(.8)}
+/* UI */
+#ui{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;z-index:50;align-items:center}
+#ui button{font-family:Inter;font-weight:600;font-size:14px;background:rgba(255,255,255,.9);border:none;color:#1c2533;border-radius:10px;padding:7px 12px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+#counter{color:#fff;font-size:14px;font-weight:600;min-width:58px;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+#progress{position:fixed;left:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--coral),var(--teal),var(--blue));z-index:49;transition:width .4s}
+#notes{position:fixed;left:16px;bottom:60px;max-width:560px;background:rgba(12,20,32,.94);color:#eef3f8;font-size:15px;line-height:1.5;padding:16px 18px;border-radius:12px;border-left:6px solid var(--teal);z-index:60;display:none}
+#notes.show{display:block}#notes b{color:#ffc98a}
+
+/* S1 portada */
+.g1c{--bg:linear-gradient(115deg,#c8553a 0%,#e59a5a 26%,#b9c8b2 50%,#3aa6c9 74%,#1d5fae 100%)}
+#s1 .tag{left:70px;top:52px;background:#13243A;color:#fff;font-weight:800;letter-spacing:2px;font-size:15px;padding:9px 18px;border-radius:30px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+#s1 .ttl{left:70px;top:115px;width:720px;padding:42px 48px 44px}
+#s1 .k{font-size:15px;letter-spacing:2.5px;color:var(--coral);font-weight:800}
+#s1 h1{font-size:104px;font-weight:800;line-height:.95;margin:16px 0 20px;letter-spacing:-3px;color:#13243A}
+#s1 h1 span{display:block;font-weight:300;background:linear-gradient(90deg,#d9643a,#2bb3a6 55%,#2a74c4);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:8px}
+#s1 .sub{font-size:24px;color:var(--soft);line-height:1.4}
+#s1 .when{display:inline-flex;gap:14px;align-items:center;margin-top:26px;background:#13243A;color:#fff;border-radius:16px;padding:14px 22px;font-size:20px;font-weight:700;box-shadow:0 12px 28px rgba(19,36,58,.35)}
+#s1 .when img{width:34px;height:34px}
+#s1 .bp{left:830px;top:100px;width:700px;height:680px;border-radius:30px;transform:rotate(1.5deg);background:linear-gradient(160deg,#13243A,#1f4f8f);border:8px solid #fff;box-shadow:0 30px 60px rgba(13,26,44,.45);overflow:hidden}
+#s1 .bp::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(159,240,210,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(159,240,210,.12) 1px,transparent 1px);background-size:32px 32px}
+#s1 .bph{position:absolute;left:24px;top:18px;font-size:13px;font-weight:800;letter-spacing:2px;color:#9ff0d2}
+#s1 .scene{left:850px;top:150px;transform:rotate(1.5deg)}
+#s1.active .a.scene{transform:rotate(1.5deg)}
+#s1 .stamp{left:690px;top:565px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.35))}
+#s1 .stamp .rot{transform-origin:105px 105px;animation:spin 24s linear infinite}
+#s1 .stamp .rot circle{stroke:#fff}#s1 .stamp text{fill:#fff}
+#s1 .fl{width:92px;height:92px}
+#s1.active .fl{animation:flo 4s ease-in-out infinite;animation-delay:var(--fd)}
+@keyframes flo{50%{transform:translateY(-14px)}}
+#s1 .wave{animation:wv 3s ease-in-out infinite}
+@keyframes wv{50%{transform:translate(-50px,4px)}}
+#s1 .flow{animation:fl 1.2s linear infinite}#s1 .flow.slow{animation-duration:2.4s}
+@keyframes fl{to{stroke-dashoffset:-48}}
+#s1 .dr{animation:drp 1s ease-in infinite}
+@keyframes drp{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(80px);opacity:0}}
+#s1 .logos{left:70px;top:770px;display:flex;gap:22px;align-items:center;background:#fff;border-radius:60px;padding:10px 30px 10px 22px;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+#s1 .logos img{height:66px;display:block}#s1 .logos svg{display:block}
+#s1 .logos p{font-size:14px;font-weight:800;letter-spacing:1px;color:#13243A;line-height:1.3}
+#s1 .logos p span{display:block;font-weight:600;color:var(--deep);letter-spacing:0}
+
+/* S2 pauta */
+#s2 svg.pipe{position:absolute;left:0;top:0;z-index:0}
+#s2 .node{position:absolute;display:flex;align-items:center;cursor:pointer;z-index:2;transition:transform .2s}
+#s2 .node:hover{transform:translateY(-4px)}
+#s2 .node .card{background:#fff;border-radius:16px;box-shadow:0 10px 24px rgba(18,35,70,.22);padding:10px 16px 10px 24px;margin-left:-14px;width:230px}
+#s2 .node .n{font-size:14px;font-weight:800;color:var(--coral);letter-spacing:1px}
+#s2 .node .es{font-size:21px;font-weight:700;line-height:1.15}
+#s2 .node .p{font-size:14px;color:var(--deep);font-weight:600;margin-top:2px}
+#s2 .tip{left:70px;top:800px}
+
+/* S3 estadísticas */
+#s3 .left{left:70px;top:190px;width:560px;height:640px;padding:28px 32px}
+#s3 .left h3{font-size:24px;font-weight:700}#s3 .left h3 span{display:block;font-size:15px;color:var(--deep);font-weight:600}
+#s3 .donut{display:block;margin:10px auto 0}
+#s3 .lg{display:flex;gap:22px;justify-content:center;font-size:16px;font-weight:600;margin-top:4px}
+#s3 .lg i{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:7px;vertical-align:-2px}
+#s3 .scale{margin-top:26px}
+#s3 .scale .tt{font-size:16px;font-weight:700;margin-bottom:34px}
+#s3 .bar{position:relative;height:22px;border-radius:11px;background:linear-gradient(90deg,#d64541 0%,#eaa25d 45%,#2bb3a6 55%,#2A8C61 100%)}
+#s3 .bar .mk{position:absolute;top:-30px;transform:translateX(-50%);font-size:13px;font-weight:800;color:#fff;padding:3px 8px;border-radius:8px;white-space:nowrap;transition:left 1.2s cubic-bezier(.2,.8,.2,1)}
+#s3 .bar .mk::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:none;border-top-color:inherit}
+#s3 .bar .mk.c{background:var(--deep);border-color:var(--deep)}#s3 .bar .mk.l{background:var(--red);border-color:var(--red);top:30px}
+#s3 .bar .mk.l::after{bottom:auto;top:-6px;border-top:none;border-bottom:6px solid var(--red)}
+#s3 .bar .four{position:absolute;left:50%;top:-6px;bottom:-6px;width:3px;background:#1c2533}
+#s3 .ticks{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--soft);margin-top:36px}
+#s3 .kpis{left:660px;top:190px;width:870px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#s3 .kpi{display:flex;align-items:center;gap:22px;padding:22px 26px;height:196px;border-radius:24px}
+#s3 .kpi .num{font-size:66px;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+#s3 .kpi.w .num{background:linear-gradient(135deg,var(--coral),var(--red));-webkit-background-clip:text;background-clip:text}
+#s3 .kpi b{display:block;font-size:21px;margin-top:6px}#s3 .kpi span{display:block;font-size:14px;color:var(--soft);font-weight:500;margin-top:3px}
+#s3 .kpi.w{border:3px solid rgba(217,100,58,.55)}
+#s3 .edit{right:110px;top:66px;background:#fff;border:none;border-radius:30px;padding:12px 20px;font-family:Inter;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+#editor{position:absolute;inset:0;background:rgba(10,18,30,.6);display:none;align-items:center;justify-content:center;z-index:20}
+#editor.show{display:flex}
+#editor .glass{width:720px;padding:34px 40px}
+#editor h3{font-size:28px;margin-bottom:18px}
+#editor .row{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}
+#editor label{font-size:15px;font-weight:600;color:var(--soft)}
+#editor input{display:block;width:100%;margin-top:6px;font-family:Inter;font-size:22px;font-weight:700;padding:10px 14px;border:2px solid #cfd8e2;border-radius:12px}
+#editor input:focus{outline:none;border-color:var(--teal)}
+#editor .btns{display:flex;gap:12px;justify-content:flex-end;margin-top:24px}
+#editor button{font-family:Inter;font-weight:700;font-size:17px;border:none;border-radius:12px;padding:12px 22px;cursor:pointer}
+#editor .ok{background:var(--teal);color:#fff}#editor .no{background:#e8edf2}
+
+/* polaroid */
+.pol{position:relative;background:#fff;padding:10px 10px 0;border-radius:10px;box-shadow:0 14px 30px rgba(18,35,70,.3);transition:transform .25s}
+.pol:hover{transform:scale(1.03) rotate(0)!important;z-index:5}
+.pol .ph{width:100%;border-radius:6px;background:#e9eef3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;overflow:hidden;position:relative}
+.pol .ph img.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pol .ph .ph0{width:70px;height:70px;opacity:.5}
+.pol .ph .ph1{font-size:13px;font-weight:700;color:#7c8796;letter-spacing:1px}
+.pol .cp{text-align:center;padding:10px 6px 12px}
+.pol .cp .nm{font-size:20px;font-weight:800;display:block}
+.pol .cp .sc{display:inline-block;margin-top:6px;font-size:16px;font-weight:700;color:#fff;background:var(--teal);border-radius:20px;padding:3px 12px}
+.pol .medal{position:absolute;top:-22px;right:-18px;width:70px;height:70px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3));z-index:3}
+
+/* S4 honor */
+#s4 .panel{top:170px;width:715px;height:680px;padding:24px 26px 0;display:flex;flex-direction:column;overflow:hidden}
+#s4 .panel.n{left:70px}#s4 .panel.as{left:815px}
+#s4 .panel h3{display:flex;align-items:center;gap:12px;font-size:28px;font-weight:800}#s4 .panel h3 img{width:46px;height:46px}
+#s4 .panel p.s{font-size:15px;color:var(--soft);margin:2px 0 0 58px}
+#s4 .podium{flex:1;display:flex;align-items:flex-end;gap:18px}
+#s4 .col{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+#s4 .col .pol{width:100%}
+#s4 .col .ph{height:265px}
+#s4 .col .cp .nm{font-size:17px;line-height:1.15}
+#s4 .base{width:100%;margin-top:14px;border-radius:16px 16px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:44px;font-weight:800;color:#fff;box-shadow:0 -6px 20px rgba(0,0,0,.12)}
+#s4 .b1{height:140px;background:linear-gradient(180deg,#f2c14e,#d99a1e)}
+#s4 .b2{height:95px;background:linear-gradient(180deg,#c9d3dd,#97a5b3)}
+#s4 .b3{height:62px;background:linear-gradient(180deg,#e0a073,#b8693a)}
+#s4 .as .sc{background:var(--coral)}
+#s4 .as .b1{background:linear-gradient(180deg,#eaa25d,#d9643a)}
+#s4 .hint{right:70px;top:132px}
+#s4 .pol .medal{width:58px;height:58px;top:-20px;right:-14px}
+
+/* S5 uniforme */
+#s5 svg.fig{position:absolute;left:110px;top:170px}
+#s5 .hot{cursor:pointer}
+#s5 .hot circle.p{animation:pul 1.6s infinite}
+@keyframes pul{50%{r:22;opacity:.35}}
+#s5 .info{left:600px;top:170px;width:930px;padding:30px 44px;height:385px}
+#s5 .polo{position:absolute;right:30px;top:24px;width:280px;height:335px;border-radius:22px;background:linear-gradient(180deg,#eef4f9,#dbe6f0);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:opacity .35s,transform .35s}
+#s5 .polo span{font-size:13px;font-weight:700;letter-spacing:1px;color:#4a5566;text-transform:uppercase}
+#s5 .polo.off{opacity:0;transform:scale(.9);pointer-events:none}
+#s5 .info.wp .det,#s5 .info.wp .top{margin-right:300px}
+#s5 .warn{left:600px;top:632px;width:930px;display:flex;gap:22px;align-items:center;background:#fff4ef;border:4px solid var(--red);border-radius:22px;padding:16px 26px;box-shadow:0 14px 30px rgba(214,69,65,.3)}
+#s5 .warn img{width:62px;height:62px;flex:none;animation:bob 2.4s ease-in-out infinite}
+#s5 .warn b{display:block;font-size:15px;font-weight:800;letter-spacing:2px;color:var(--red)}
+#s5 .warn p{font-size:22px;font-weight:600;line-height:1.3;margin-top:2px}
+#s5 .info .top{display:flex;gap:22px;align-items:center}
+#s5 .info .top .ic{width:120px;height:120px}
+#s5 .info .lb{font-size:14px;font-weight:800;letter-spacing:2px;color:var(--coral)}
+#s5 .info h3{font-size:40px;font-weight:800;line-height:1.05}
+#s5 .info .det{margin-top:20px;font-size:25px;line-height:1.4;color:var(--ink);min-height:80px}
+#s5 .info .dots{display:flex;gap:10px;margin-top:22px}
+#s5 .info .dots i{width:14px;height:14px;border-radius:50%;background:#cfd8e2;cursor:pointer}#s5 .info .dots i.on{background:var(--teal)}
+#s5 .chips{left:600px;top:572px;width:930px;display:flex;gap:12px;flex-wrap:wrap}
+#s5 .chips button{font-family:Inter;font-size:17px;font-weight:700;border:none;border-radius:30px;padding:11px 18px;background:rgba(255,255,255,.85);cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+#s5 .chips button.on{background:#13243A;color:#fff}
+#s5 .off{left:1160px;top:200px;width:370px}
+#s5 .off .ph{height:400px}
+#s5 .when{left:600px;top:770px;width:930px;padding:16px 22px;font-size:20px;line-height:1.4}
+
+/* S6 matrícula */
+#s6 .day{left:70px;width:1460px;padding:26px 34px;display:flex;gap:34px;align-items:center}
+#s6 .day .dt{width:250px;flex:none}
+#s6 .day .dt .lb{display:inline-block;font-size:14px;font-weight:800;letter-spacing:2px;color:#fff;background:var(--teal);border-radius:20px;padding:5px 12px}
+#s6 .day.r .dt .lb{background:var(--coral)}
+#s6 .day .dt h3{font-size:46px;font-weight:800;line-height:1.02;margin-top:10px}
+#s6 .day .dt h3 span{display:block;font-weight:300;font-size:30px}
+#s6 .tl{flex:1;position:relative;height:150px}
+#s6 .tl .axis{position:absolute;left:0;right:0;top:62px;height:30px;border-radius:15px;background:#e6ecf2}
+#s6 .tl .blk{position:absolute;top:52px;height:50px;border-radius:14px;background:linear-gradient(90deg,var(--teal),var(--blue));box-shadow:0 8px 18px rgba(42,116,196,.35);color:#fff;font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) .5s}
+#s6.active .tl .blk{transform:scaleX(1)}
+#s6 .day.r .tl .blk{background:linear-gradient(90deg,var(--coral),var(--orange));box-shadow:0 8px 18px rgba(217,100,58,.35)}
+#s6 .tl .h{position:absolute;top:112px;transform:translateX(-50%);font-size:13px;font-weight:700;color:var(--soft)}
+#s6 .tl .tg{position:absolute;top:8px;font-size:16px;font-weight:700;display:flex;gap:8px;align-items:center}
+#s6 .tl .tg img{width:30px;height:30px}
+#s6 .tl .lunch{position:absolute;top:66px;transform:translateX(-50%);font-size:13px;font-weight:700;color:#7c8796}
+#s6 .where{left:70px;top:770px;display:flex;gap:16px}
+#s6 .where .pill{font-size:19px;font-weight:600;display:flex;gap:12px;align-items:center}
+#s6 .where .pill img{width:34px;height:34px}
+
+/* S7 calendario */
+#s7 .cal{left:70px;top:190px;width:820px;padding:22px 26px 26px}
+#s7 .cal .mh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+#s7 .cal .mh b{font-size:30px}#s7 .cal .mh span{font-size:15px;color:var(--soft);font-weight:600}
+#s7 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+#s7 .grid .wd{text-align:center;font-size:14px;font-weight:800;color:var(--deep);letter-spacing:1px}
+#s7 .grid .d{height:78px;border-radius:12px;background:#f1f5f9;padding:8px 10px;font-size:20px;font-weight:700;color:#7c8796;position:relative}
+#s7 .grid .d.we{background:transparent;color:#b5bfca}
+#s7 .grid .d.ev{color:#fff;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.18);transition:transform .2s}
+#s7 .grid .d.ev:hover{transform:scale(1.06)}
+#s7 .grid .d.ev small{position:absolute;left:8px;right:6px;bottom:6px;font-size:11px;font-weight:700;line-height:1.1}
+#s7 .grid .d.on{outline:4px solid #13243A;outline-offset:2px}
+#s7 .det{left:930px;top:190px;width:600px;padding:30px 34px;min-height:330px}
+#s7 .det .lb{font-size:14px;font-weight:800;letter-spacing:2px;color:var(--coral)}
+#s7 .det h3{font-size:44px;font-weight:800;line-height:1.05;margin:8px 0 14px}
+#s7 .det .top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+#s7 .det .top .ic{width:110px;height:110px}
+#s7 .det p{font-size:24px;line-height:1.4}
+#s7 .feb{left:930px;top:560px;width:600px;padding:22px 28px;display:flex;gap:22px;align-items:center;cursor:pointer}
+#s7 .feb .bigd{flex:none;width:120px;height:130px;border-radius:18px;background:var(--green);color:#fff;text-align:center;padding-top:12px;box-shadow:0 8px 18px rgba(0,0,0,.2)}
+#s7 .feb .bigd b{display:block;font-size:58px;line-height:1}#s7 .feb .bigd span{font-size:15px;font-weight:700;letter-spacing:1px}
+#s7 .feb h4{font-size:26px}#s7 .feb p{font-size:18px;color:var(--soft);margin-top:4px}
+#s7 .hint{left:70px;top:820px}
+
+/* S8 beca */
+#s8 .hero{left:70px;top:200px;width:520px;height:600px;padding:40px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#s8 .hero img{width:220px;height:220px;object-fit:contain;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+#s8 .hero h3{font-size:40px;font-weight:800;margin-top:22px;line-height:1.1}
+#s8 .hero p{font-size:21px;color:var(--soft);margin-top:12px;line-height:1.4}
+#s8 .list{left:640px;top:200px;width:890px;display:flex;flex-direction:column;gap:24px}
+#s8 .chk{display:flex;align-items:center;gap:28px;padding:28px 34px;cursor:pointer;transition:all .25s}
+#s8 .chk .box{flex:none;width:64px;height:64px;border-radius:16px;border:4px solid #b5bfca;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:#fff;transition:all .25s}
+#s8 .chk.on .box{background:var(--teal);border-color:var(--teal)}
+#s8 .chk.on{background:rgba(220,247,240,.95);transform:translateX(10px)}
+#s8 .chk img{width:110px;height:110px;object-fit:contain;flex:none}
+#s8 .chk b{display:block;font-size:30px;line-height:1.15}
+#s8 .chk span{display:block;font-size:19px;color:var(--soft);margin-top:6px}
+#s8 .status{left:640px;top:690px;width:890px;padding:20px 30px;font-size:22px;font-weight:700;display:flex;align-items:center;gap:18px}
+#s8 .status .tr{flex:1;height:16px;border-radius:8px;background:#e6ecf2;overflow:hidden}
+#s8 .status .fi{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--green));transition:width .5s}
+
+/* S9 aportes */
+#s9 .cards{left:70px;top:190px;width:860px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#s9 .ap{padding:26px 28px;display:flex;flex-direction:column;gap:16px;align-items:flex-start;justify-content:center;height:300px}
+#s9 .ap .ic{width:100px;height:100px}
+#s9 .ap b{display:block;font-size:22px;line-height:1.15}
+#s9 .ap .m{font-size:58px;font-weight:800;line-height:1.05;margin-top:6px;color:var(--deep)}
+#s9 .ap span{display:block;font-size:15px;color:var(--soft);font-weight:500;margin-top:4px}
+#s9 .ap.hl{border:3px solid var(--coral)}#s9 .ap.hl .m{color:var(--coral)}
+#s9 .ap .badge{display:inline-block;margin-top:6px;background:var(--coral);color:#fff;font-size:13px;font-weight:800;letter-spacing:1px;border-radius:14px;padding:4px 10px}
+#s9 .calc{left:970px;top:190px;width:560px;height:620px;padding:30px 34px}
+#s9 .calc h3{font-size:28px}#s9 .calc h3 span{display:block;font-size:16px;color:var(--deep);font-weight:600}
+#s9 .calc .nrow{display:flex;align-items:center;gap:14px;margin-top:22px}
+#s9 .calc .nrow label{flex:1;font-size:19px;font-weight:600}
+#s9 .calc .nrow button{width:52px;height:52px;border-radius:50%;border:none;background:#13243A;color:#fff;font-size:28px;font-weight:700;cursor:pointer}
+#s9 .calc .nrow input{width:90px;text-align:center;font-family:Inter;font-size:34px;font-weight:800;border:2px solid #cfd8e2;border-radius:14px;padding:4px}
+#s9 .calc .eq{margin-top:20px;background:#f1f6fa;border-radius:16px;padding:16px 20px;font-size:20px;text-align:center}
+#s9 .calc .eq b{font-size:32px;color:var(--green)}
+#s9 .calc .stack{display:flex;height:34px;border-radius:12px;overflow:hidden;margin-top:24px}
+#s9 .calc .stack div{height:100%;transition:width .6s}
+#s9 .calc .lgd{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:12px;font-size:14px;font-weight:600}
+#s9 .calc .lgd i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px}
+#s9 .calc .tot{margin-top:20px;display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed #cfd8e2;padding-top:16px}
+#s9 .calc .tot span{font-size:19px;font-weight:700}#s9 .calc .tot b{font-size:48px;font-weight:800;color:var(--deep)}
+#s9 .calc small{display:block;font-size:13px;color:var(--soft);margin-top:6px}
+
+/* S10 cierre */
+#s10 .sun{right:90px;top:50px;width:170px;height:170px;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#s10 .grid3{left:70px;top:200px;width:1460px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+#s10 .flip{height:380px;perspective:1400px;cursor:pointer}
+#s10 .inner{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+#s10 .flip.on .inner{transform:rotateY(180deg)}
+#s10 .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:28px;padding:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;box-shadow:0 18px 40px rgba(18,35,70,.28)}
+#s10 .front{background:rgba(255,255,255,.93)}
+#s10 .front .ic{width:150px;height:150px}
+#s10 .front .lb{font-size:14px;font-weight:800;letter-spacing:2px;color:var(--coral)}
+#s10 .front h3{font-size:32px;font-weight:800;line-height:1.1}
+#s10 .back{color:#fff;transform:rotateY(180deg)}
+#s10 .back.c1{background:linear-gradient(135deg,#d9643a,#eaa25d)}#s10 .back.c2{background:linear-gradient(135deg,#2bb3a6,#2a74c4)}#s10 .back.c3{background:linear-gradient(135deg,#2A8C61,#1f4f8f)}
+#s10 .back p{font-size:26px;font-weight:600;line-height:1.35}
+#s10 .back ul{list-style:none;text-align:left;font-size:24px;font-weight:600;line-height:1.5}
+#s10 .back ul li::before{content:"✓ ";font-weight:800}
+#s10 .thanks{left:70px;top:640px;color:#fff;font-size:84px;font-weight:800;line-height:1;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+#s10 .thanks span{display:block;font-weight:300;font-size:46px;margin-top:10px}
+#s10 .hint{right:70px;top:596px}
+
+#rot{position:fixed;inset:0;z-index:200;background:rgba(10,18,30,.94);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;font-family:Inter}
+#rot .ph{width:70px;height:110px;border:5px solid #fff;border-radius:14px;animation:tilt 2s infinite ease-in-out;margin-bottom:24px}
+@keyframes tilt{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+#rot b{font-size:22px}
+#rot button{margin-top:26px;background:#fff;border:none;border-radius:20px;padding:10px 20px;font-weight:700;font-size:15px}
+@media (orientation:portrait) and (max-width:900px){#rot.on{display:flex}}
+@media print{#ui,#progress,#notes,#rot{display:none!important}}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 PORTADA -->
+<section class="slide g1c active" id="s1" data-notes="<b>Bienvenida (1 min).</b> Agradecer la asistencia y el apoyo durante el año. Esta es la última reunión de 2026: balance del curso e información para el 2027. Haz clic en la fecha para escribir la de hoy.">
+  <div class="abs tag a">REUNIÓN FINAL · AÑO ESCOLAR 2026</div>
+  <div class="abs glass ttl a" style="--d:1">
+    <div class="k">ESPECIALIDAD DE INSTALACIONES SANITARIAS · 3°E</div>
+    <h1>Reunión de<span>apoderados</span></h1>
+    <div class="sub">Balance del curso, reconocimientos e información para el año 2027.</div>
+    <div class="when"><img src="assets/ic-cal.png" alt=""><span contenteditable="true" data-k="fecha">[Día] de diciembre · [hora] hrs · Sala [__]</span></div>
+  </div>
+  <div class="abs bp a" style="--d:2"><div class="bph">PLANO TIPO · INSTALACIÓN DOMICILIARIA</div></div>
+  <div class="abs stamp a" style="--d:5"><svg width="210" height="210" viewBox="0 0 210 210" aria-label="Sello 3°E Instalaciones Sanitarias">
+    <defs><path id="cir" d="M105 105m-82 0a82 82 0 1 1 164 0a82 82 0 1 1-164 0"/></defs>
+    <g class="rot"><circle cx="105" cy="105" r="100" fill="rgba(19,36,58,.85)" stroke="#9ff0d2" stroke-width="2" stroke-dasharray="4 6"/>
+    <text font-family="Inter" font-weight="800" font-size="15" letter-spacing="3.6" fill="#9ff0d2"><textPath href="#cir">INSTALACIONES SANITARIAS · 2026 · </textPath></text></g>
+    <circle cx="105" cy="105" r="62" fill="#d9643a"/><circle cx="105" cy="105" r="62" fill="none" stroke="#fff" stroke-width="3"/>
+    <text x="105" y="122" text-anchor="middle" font-family="Inter" font-weight="800" font-size="48" fill="#fff">3°E</text>
+    <text x="105" y="146" text-anchor="middle" font-family="Inter" font-weight="700" font-size="12" letter-spacing="2" fill="#d9fff8">CURSO</text>
+  </svg></div>
+  <svg class="abs scene a" style="--d:3" width="660" height="612" viewBox="0 0 820 760" aria-label="Corte de una instalación sanitaria: estanque, agua fría, agua caliente, artefactos y alcantarillado">
+    <defs>
+      <linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec8f0"/><stop offset="1" stop-color="#2a74c4"/></linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f6f9" stop-opacity=".16"/><stop offset="1" stop-color="#f3f6f9" stop-opacity=".06"/></linearGradient>
+      <clipPath id="tk"><rect x="560" y="60" width="150" height="110" rx="12"/></clipPath>
+    </defs>
+    <path d="M90 230L430 70 770 230" fill="none" stroke="#cfe3f5" stroke-width="6" stroke-linejoin="round" opacity=".7"/>
+    <rect x="120" y="230" width="620" height="420" fill="url(#wall)" stroke="#cfe3f5" stroke-opacity=".55" stroke-width="3"/>
+    <path d="M120 440H740" stroke="#cfe3f5" stroke-opacity=".4" stroke-width="3"/>
+    <path d="M60 650H800" stroke="#cfe3f5" stroke-width="4" opacity=".7"/>
+    <g stroke="#cfe3f5" stroke-opacity=".35" stroke-width="2">
+      <path d="M60 650l-14 14M90 650l-14 14M120 650l-14 14M150 650l-14 14M180 650l-14 14M210 650l-14 14M240 650l-14 14M270 650l-14 14M300 650l-14 14M330 650l-14 14M360 650l-14 14M390 650l-14 14M420 650l-14 14M450 650l-14 14M480 650l-14 14M510 650l-14 14M540 650l-14 14M570 650l-14 14M600 650l-14 14M630 650l-14 14M660 650l-14 14M690 650l-14 14M720 650l-14 14M750 650l-14 14M780 650l-14 14"/></g>
+    <rect x="590" y="170" width="10" height="70" fill="#9fb4c8"/><rect x="670" y="170" width="10" height="70" fill="#9fb4c8"/>
+    <rect x="560" y="60" width="150" height="110" rx="12" fill="#13243A" stroke="#e6f3ff" stroke-width="4"/>
+    <g clip-path="url(#tk)"><path class="wave" d="M500 100q25-10 50 0t50 0 50 0 50 0 50 0 50 0V180H500z" fill="url(#wt)"/></g>
+    <text x="635" y="48" text-anchor="middle" font-family="Inter" font-weight="700" font-size="14" letter-spacing="2" fill="#9ff0d2">ESTANQUE</text>
+    <path id="af" d="M600 170V250H210V560" fill="none" stroke="#3aa6e6" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M600 170V250H210V560" fill="none" stroke="#e6f6ff" stroke-width="3" stroke-dasharray="10 14" class="flow"/>
+    <path d="M430 250V330" fill="none" stroke="#3aa6e6" stroke-width="12"/>
+    <path d="M430 250V330" fill="none" stroke="#e6f6ff" stroke-width="3" stroke-dasharray="10 14" class="flow"/>
+    <rect x="410" y="330" width="40" height="70" rx="8" fill="#e6edf3" stroke="#9fb4c8" stroke-width="3"/>
+    <text x="430" y="420" text-anchor="middle" font-family="Inter" font-weight="700" font-size="11" letter-spacing="1" fill="#cfe3f5">CALEFÓN</text>
+    <path d="M450 380H560V300" fill="none" stroke="#e8743b" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M450 380H560V300" fill="none" stroke="#ffe3cf" stroke-width="3" stroke-dasharray="10 14" class="flow"/>
+    <path d="M540 300h40l-6 16h-28z" fill="#cfd8e2"/>
+    <g fill="#7fd0ff"><circle class="dr" cx="552" cy="330" r="3"/><circle class="dr" cx="562" cy="330" r="3" style="animation-delay:.3s"/><circle class="dr" cx="572" cy="330" r="3" style="animation-delay:.6s"/></g>
+    
+    <path d="M210 560H260" stroke="#3aa6e6" stroke-width="10"/>
+    <path d="M250 560h70l-8 34h-54z" fill="#f3f6f9"/><rect x="278" y="594" width="14" height="56" fill="#f3f6f9"/>
+    <path d="M335 480v62" stroke="#3aa6e6" stroke-width="8"/>
+    <rect x="320" y="470" width="44" height="40" rx="6" fill="#f3f6f9"/>
+    <path d="M356 560h60c0 34-16 50-38 50h-22z" fill="#f3f6f9"/><rect x="368" y="608" width="26" height="42" fill="#f3f6f9"/><rect x="340" y="520" width="20" height="90" rx="6" fill="#f3f6f9"/>
+    <path d="M285 650V700H760" fill="none" stroke="#8a96a6" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M380 650V700" stroke="#8a96a6" stroke-width="14"/>
+    <path d="M285 650V700H760" fill="none" stroke="#c9d2dc" stroke-width="3" stroke-dasharray="6 14" class="flow slow"/>
+    <rect x="740" y="680" width="44" height="44" fill="none" stroke="#c9d2dc" stroke-width="3"/>
+    <text x="520" y="730" text-anchor="middle" font-family="Inter" font-weight="700" font-size="13" letter-spacing="2" fill="#cfe3f5">ALCANTARILLADO · i = 2 %</text>
+    <g font-family="Inter" font-weight="700" font-size="12" letter-spacing="1">
+      <path d="M90 250v380" stroke="#9ff0d2" stroke-width="1.5"/><path d="M84 250h12M84 630h12" stroke="#9ff0d2" stroke-width="1.5"/>
+      <text x="80" y="445" fill="#9ff0d2" transform="rotate(-90 80 445)" text-anchor="middle">2,40 m</text>
+    </g>
+    <g font-family="Inter" font-weight="800" font-size="12" letter-spacing="1">
+      <rect x="150" y="262" width="58" height="22" rx="11" fill="#3aa6e6"/><text x="179" y="277" text-anchor="middle" fill="#fff">A.F.</text>
+      <rect x="470" y="352" width="58" height="22" rx="11" fill="#e8743b"/><text x="499" y="367" text-anchor="middle" fill="#fff">A.C.</text>
+    </g>
+  </svg>
+  <div class="abs ic fl a" style="left:1390px;top:60px;--d:6;--fd:0s"><img src="assets/ic-trophy.png" alt=""></div>
+  <div class="abs ic fl a" style="left:760px;top:120px;--d:7;--fd:-1.5s"><img src="assets/ic-shower.png" alt=""></div>
+  <div class="abs ic fl a" style="left:1470px;top:640px;--d:8;--fd:-3s"><img src="assets/ic-sun.png" alt=""></div>
+  <div class="abs ic fl a" style="left:1100px;top:770px;--d:9;--fd:-2s"><img src="assets/ic-memo.png" alt=""></div>
+  <div class="abs logos a" style="--d:6">
+    <img src="assets/logo-eigrc.png" alt="Insignia Escuela Industrial">
+    <img src="assets/logo-sna.png" alt="SNA Educa">
+    <img src="assets/logo-insta.png" alt="Logo especialidad Instalaciones Sanitarias, Insta. Family" style="height:84px">
+    <p>ESCUELA INDUSTRIAL<br>GUILLERMO RICHARDS CUEVAS<span>San Felipe</span></p>
+  </div>
+</section>
+
+<!-- 2 PAUTA -->
+<section class="slide g2" id="s2" data-notes="<b>Pauta (1 min).</b> Mostrar los temas de hoy. Cada tarjeta lleva directo a su lámina: útil si un apoderado pregunta por un tema puntual.">
+  <h2 class="t w a"><small>Lo que veremos hoy</small>Pauta de la <b>reunión</b></h2>
+  <svg class="pipe" width="1600" height="900" viewBox="0 0 1600 900"><defs><linearGradient id="rv" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#dff4ff" stop-opacity=".9"/></linearGradient></defs>
+    <path d="M60 330H1480V600H120" stroke="url(#rv)" stroke-width="34" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M60 330H1480V600H120" stroke="#2a74c4" stroke-width="5" fill="none" stroke-dasharray="14 18" opacity=".6"><animate attributeName="stroke-dashoffset" from="64" to="0" dur="1.5s" repeatCount="indefinite"/></path></svg>
+  <div id="nodes"></div>
+  <div class="abs hint tip a" style="--d:9">Clic en un tema para ir directo a su lámina</div>
+</section>
+
+<!-- 3 ESTADÍSTICAS -->
+<section class="slide g3" id="s3" data-notes="<b>Estadísticas del curso (4 min).</b> Antes de la reunión, presiona «Editar datos» y escribe las cifras: el gráfico, la escala de notas y las tarjetas se actualizan solos. Recuerda que la promoción exige 85 % de asistencia (Decreto 67/2018). Los casos de repitencia se conversan en privado.">
+  <h2 class="t a"><small>Balance académico 2026</small>Estadísticas del <b>curso</b></h2>
+  <button class="abs edit a" id="bEdit" style="--d:1">✏️ Editar datos</button>
+  <div class="abs glass left a" style="--d:1">
+    <h3>Rendimiento final<span>Alumnos promovidos sobre el total del curso</span></h3>
+    <svg class="donut" width="300" height="300" viewBox="0 0 300 300">
+      <circle cx="150" cy="150" r="112" fill="none" stroke="#e6ecf2" stroke-width="40"/>
+      <circle id="dRep" cx="150" cy="150" r="112" fill="none" stroke="#d9643a" stroke-width="40" stroke-dasharray="0 704" transform="rotate(-90 150 150)" style="transition:stroke-dasharray 1.2s"/>
+      <circle id="dPro" cx="150" cy="150" r="112" fill="none" stroke="#2bb3a6" stroke-width="40" stroke-dasharray="0 704" transform="rotate(-90 150 150)" style="transition:stroke-dasharray 1.2s"/>
+      <text id="dPct" x="150" y="160" text-anchor="middle" font-family="Inter" font-weight="800" font-size="62" fill="#1c2533">—</text>
+      <text x="150" y="196" text-anchor="middle" font-family="Inter" font-weight="600" font-size="17" fill="#4a5566">aprobación</text>
+    </svg>
+    <div class="lg"><span><i style="background:#2bb3a6"></i>Promovidos</span><span><i style="background:#d9643a"></i>Repitencia</span></div>
+    <div class="scale"><div class="tt">Escala de notas · promedio del curso y más bajo</div>
+      <div class="bar"><div class="four"></div><div class="mk c" id="mkC" style="left:50%">Curso —</div><div class="mk l" id="mkL" style="left:50%">Más bajo —</div></div>
+      <div class="ticks"><span>1,0</span><span>2,0</span><span>3,0</span><span>4,0 aprueba</span><span>5,0</span><span>6,0</span><span>7,0</span></div>
+    </div>
+  </div>
+  <div class="abs kpis">
+    <div class="glass kpi a" style="--d:2"><div class="ic"><img src="assets/ic-chart.png" alt=""></div><div><div class="num" data-v="pc" data-dec="1">—</div><b>Promedio del curso</b><span>Promedio general 2026</span></div></div>
+    <div class="glass kpi w a" style="--d:3"><div class="ic"><img src="assets/ic-down.png" alt=""></div><div><div class="num" data-v="pb" data-dec="1">—</div><b>Promedio más bajo</b><span>Promedio general más bajo del curso</span></div></div>
+    <div class="glass kpi a" style="--d:4"><div class="ic"><img src="assets/ic-check.png" alt=""></div><div><div class="num" data-v="pro">—</div><b>Alumnos promovidos</b><span id="ofTot">de — alumnos</span></div></div>
+    <div class="glass kpi w a" style="--d:5"><div class="ic"><img src="assets/ic-repeat.png" alt=""></div><div><div class="num" data-v="rep">—</div><b>Alumnos en repitencia</b><span>Deben repetir 3° medio</span></div></div>
+    <div class="glass kpi w a" style="--d:6"><div class="ic"><img src="assets/ic-clock.png" alt=""></div><div><div class="num" data-v="asi">—</div><b>Problemas de asistencia</b><span>Alumnos bajo el 85 % exigido</span></div></div>
+    <div class="glass kpi a" style="--d:7"><div class="ic"><img src="assets/ic-target.png" alt=""></div><div><div class="num" data-v="pct" data-suf=" %">—</div><b>Rendimiento final</b><span>Porcentaje de aprobación</span></div></div>
+  </div>
+  <div id="editor"><div class="glass">
+    <h3>✏️ Datos del curso 3°E</h3>
+    <div class="row">
+      <label>Total de alumnos<input type="number" id="eTot" min="0"></label>
+      <label>Alumnos promovidos<input type="number" id="ePro" min="0"></label>
+      <label>Alumnos en repitencia<input type="number" id="eRep" min="0"></label>
+      <label>Problemas de asistencia<input type="number" id="eAsi" min="0"></label>
+      <label>Promedio del curso<input type="text" id="ePc" placeholder="5,4"></label>
+      <label>Promedio más bajo<input type="text" id="ePb" placeholder="4,1"></label>
+    </div>
+    <div class="btns"><button class="no" id="eNo">Cancelar</button><button class="ok" id="eOk">Guardar</button></div>
+  </div></div>
+</section>
+
+<!-- 4 CUADRO DE HONOR -->
+<section class="slide g4" id="s4" data-notes="<b>Cuadro de honor (3 min).</b> Dos podios: mejores promedios y mejor asistencia, con 3 puestos cada uno. Haz clic en cada recuadro para cargar la foto y en el nombre, promedio o porcentaje para escribirlos. Si están presentes, invita a los destacados a ponerse de pie para un aplauso.">
+  <h2 class="t a"><small>Reconocimientos 2026</small>Cuadro de <b>honor</b></h2>
+  <div class="abs hint a" style="--d:8">Clic en la foto para cargarla · clic en el texto para editar</div>
+  <div class="abs glass panel n a" style="--d:1"><h3><img src="assets/ic-trophy.png" alt="">Mejores promedios</h3><p class="s">Rendimiento académico 2026</p><div class="podium"><div class="col a" style="--d:3"><div class="pol" style="transform:rotate(-2deg)"><div class="ph" data-photo="h2"></div><div class="cp"><span class="nm" contenteditable="true" data-k="n2">[Nombre]</span><span class="sc" contenteditable="true" data-k="p2">Prom. [_,_]</span></div></div><div class="base b2">2°</div></div><div class="col a" style="--d:2"><div class="pol" style="transform:rotate(1deg)"><img class="medal" src="assets/ic-trophy.png" alt=""><div class="ph" data-photo="h1"></div><div class="cp"><span class="nm" contenteditable="true" data-k="n1">[Nombre]</span><span class="sc" contenteditable="true" data-k="p1">Prom. [_,_]</span></div></div><div class="base b1">1°</div></div><div class="col a" style="--d:4"><div class="pol" style="transform:rotate(2deg)"><div class="ph" data-photo="h3"></div><div class="cp"><span class="nm" contenteditable="true" data-k="n3">[Nombre]</span><span class="sc" contenteditable="true" data-k="p3">Prom. [_,_]</span></div></div><div class="base b3">3°</div></div></div></div>
+  <div class="abs glass panel as a" style="--d:1"><h3><img src="assets/ic-star.png" alt="">Asistencia destacada</h3><p class="s">Mayor asistencia durante el año</p><div class="podium"><div class="col a" style="--d:6"><div class="pol" style="transform:rotate(-2deg)"><div class="ph" data-photo="a2"></div><div class="cp"><span class="nm" contenteditable="true" data-k="an2">[Nombre]</span><span class="sc" contenteditable="true" data-k="ap2">[__] %</span></div></div><div class="base b2">2°</div></div><div class="col a" style="--d:5"><div class="pol" style="transform:rotate(1deg)"><img class="medal" src="assets/ic-star.png" alt=""><div class="ph" data-photo="a1"></div><div class="cp"><span class="nm" contenteditable="true" data-k="an1">[Nombre]</span><span class="sc" contenteditable="true" data-k="ap1">[__] %</span></div></div><div class="base b1">1°</div></div><div class="col a" style="--d:7"><div class="pol" style="transform:rotate(2deg)"><div class="ph" data-photo="a3"></div><div class="cp"><span class="nm" contenteditable="true" data-k="an3">[Nombre]</span><span class="sc" contenteditable="true" data-k="ap3">[__] %</span></div></div><div class="base b3">3°</div></div></div></div>
+</section>
+
+<!-- 5 UNIFORME -->
+<section class="slide g2" id="s5" data-notes="<b>Nuevo uniforme varones 2027 (3 min).</b> Toca los puntos del dibujo o los botones para revisar cada prenda. Escribe la descripción oficial en la tarjeta (clic sobre el texto). Aclara desde cuándo es obligatorio y dónde se compra. Cierra con la advertencia: el incumplimiento del código de vestimenta se sanciona según el Reglamento Escolar.">
+  <h2 class="t w a"><small>Novedad 2027 · alumnos varones</small>Nuevo <b>uniforme escolar</b></h2>
+  <svg class="fig a" style="--d:1" width="400" height="680" viewBox="0 0 400 680" aria-label="Estudiante con uniforme: vestón azul marino, camisa blanca, corbata azul, pantalón gris oscuro y zapatos negros">
+    <ellipse cx="200" cy="662" rx="150" ry="14" fill="rgba(0,0,0,.2)"/>
+    <rect x="182" y="118" width="36" height="30" fill="#c99b78"/>
+    <ellipse cx="200" cy="82" rx="46" ry="54" fill="#d9ad8a"/>
+    <ellipse cx="154" cy="88" rx="8" ry="13" fill="#c99b78"/><ellipse cx="246" cy="88" rx="8" ry="13" fill="#c99b78"/>
+    <path d="M152 78c-6-44 26-66 56-62 30 2 46 24 40 62-6-18-18-28-30-30-10 10-30 14-50 10-6 8-12 14-16 20z" fill="#15110f"/>
+    <path d="M140 150h120l10 214H130z" fill="#f4f6f8"/>
+    <path d="M182 146l18 20 18-20 4 12-22 14-22-14z" fill="#ffffff" stroke="#d5dbe2" stroke-width="2"/>
+    <path d="M194 168h12l-2 10h-8z" fill="#2c5fb0"/><path d="M195 178l-8 100 13 16 13-16-8-100z" fill="#2c5fb0"/>
+    <g fill="#9cc0ef" opacity=".85"><circle cx="198" cy="196" r="2.5"/><circle cx="203" cy="214" r="2.5"/><circle cx="196" cy="232" r="2.5"/><circle cx="204" cy="250" r="2.5"/><circle cx="199" cy="268" r="2.5"/></g>
+    <path d="M118 156c10-6 40-10 62-10l20 80-6 160h-66l-14-160z" fill="#1a2433"/>
+    <path d="M282 156c-10-6-40-10-62-10l-20 80 6 160h66l14-160z" fill="#1a2433"/>
+    <path d="M180 146l-30 22 34 70 16-12z" fill="#243247"/><path d="M220 146l30 22-34 70-16-12z" fill="#243247"/>
+    <circle cx="208" cy="300" r="5" fill="#0d131c"/><circle cx="208" cy="336" r="5" fill="#0d131c"/>
+    <path d="M118 156c-24 10-34 40-38 80l-14 120 34 6 18-110z" fill="#1a2433"/>
+    <path d="M282 156c24 10 34 40 38 80l14 120-34 6-18-110z" fill="#1a2433"/>
+    <rect x="64" y="352" width="36" height="12" rx="3" fill="#f4f6f8"/><rect x="300" y="352" width="36" height="12" rx="3" fill="#f4f6f8"/>
+    <ellipse cx="82" cy="380" rx="16" ry="20" fill="#d9ad8a"/><ellipse cx="318" cy="380" rx="16" ry="20" fill="#d9ad8a"/>
+    <path d="M136 384h128l-6 252h-50l-8-196-8 196h-50z" fill="#3d434c"/>
+    <path d="M200 440v196" stroke="#2c3138" stroke-width="3"/>
+    <rect x="136" y="380" width="128" height="10" fill="#2c3138"/>
+    <path d="M140 632h54v20h-76c0-12 10-20 22-20zM206 632h54c12 0 22 8 22 20h-76z" fill="#0b0b0c"/>
+    <path d="M124 648h70M206 648h70" stroke="#2a2a2d" stroke-width="3"/>
+    <g class="hot" data-h="0"><circle class="p" cx="232" cy="200" r="16" fill="#fff" opacity=".7"/><circle cx="232" cy="200" r="12" fill="#2bb3a6" stroke="#fff" stroke-width="4"/></g>
+    <g class="hot" data-h="1"><circle class="p" cx="300" cy="270" r="16" fill="#fff" opacity=".7"/><circle cx="300" cy="270" r="12" fill="#2bb3a6" stroke="#fff" stroke-width="4"/></g>
+    <g class="hot" data-h="2"><circle class="p" cx="168" cy="500" r="16" fill="#fff" opacity=".7"/><circle cx="168" cy="500" r="12" fill="#2bb3a6" stroke="#fff" stroke-width="4"/></g>
+    <g class="hot" data-h="3"><circle class="p" cx="236" cy="642" r="16" fill="#fff" opacity=".7"/><circle cx="236" cy="642" r="12" fill="#2bb3a6" stroke="#fff" stroke-width="4"/></g>
+  </svg>
+  <div class="abs glass info a" style="--d:2" id="uInfo">
+    <div class="top"><div class="ic"><img id="uImg" src="assets/ic-shirt.png" alt=""></div><div><div class="lb" id="uLb">PRENDA 1 DE 4</div><h3 id="uTt">Polera / camisa</h3></div></div>
+    <div class="det" id="uDet" contenteditable="true"></div>
+    <div class="polo" id="uPolo"><svg width="250" height="250" viewBox="0 0 250 250" aria-label="Polera manga corta azul marino, cuello piqué, con insignia de la escuela">
+      <defs><pattern id="pq" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#2a3a5a"/></pattern>
+      <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>
+      <path d="M86 30L40 50 10 104l38 18 14-26v134h126V96l14 26 38-18-30-54-46-20c-6 14-22 22-39 22s-33-8-39-22z" fill="#16233a"/>
+      <path d="M86 30L40 50 10 104l38 18 14-26v134h126V96l14 26 38-18-30-54-46-20c-6 14-22 22-39 22s-33-8-39-22z" fill="url(#pq)"/>
+      <path d="M62 96v134h126V96" fill="url(#sh)"/>
+      <path d="M10 104l38 18 4-8-38-18zM240 104l-38 18-4-8 38-18z" fill="#0f1a2c"/>
+      <path d="M86 30c6 14 22 22 39 22s33-8 39-22l-8-6c-6 12-18 18-31 18s-25-6-31-18z" fill="#0f1a2c"/>
+      <path d="M94 26l-14 30 34-4 11 20zM156 26l14 30-34-4-11 20z" fill="#1c2c47" stroke="#0b1424" stroke-width="2"/>
+      <path d="M116 52h18v52h-18z" fill="#101c30" stroke="#0b1424" stroke-width="1.5"/>
+      <circle cx="125" cy="64" r="3.2" fill="#d9dee6"/><circle cx="125" cy="78" r="3.2" fill="#d9dee6"/><circle cx="125" cy="92" r="3.2" fill="#d9dee6"/>
+      <image href="assets/logo-eigrc.png" x="146" y="78" width="30" height="36"/>
+    </svg><span>Imagen referencial</span></div>
+    <div class="dots" id="uDots"></div>
+  </div>
+  <div class="abs warn a" style="--d:3"><img src="assets/ic-noentry.png" alt="Advertencia"><div><b>ADVERTENCIA</b><p>El alumno que no cumpla con el código de vestimenta establecido en el <u>Reglamento Escolar</u> será sancionado.</p></div></div>
+  <div class="abs chips a" style="--d:4" id="uChips"></div>
+  <div class="abs pill when a" style="--d:5"><b>Desde:</b> <span contenteditable="true" data-k="uDesde">[fecha]</span> &nbsp;·&nbsp; <b>Dónde comprar:</b> <span contenteditable="true" data-k="uDonde">[lugar]</span></div>
+</section>
+
+<!-- 6 MATRÍCULA -->
+<section class="slide g5" id="s6" data-notes="<b>Matrícula 2027 (2 min).</b> La fecha regular de Instalaciones Sanitarias es el viernes 18 de diciembre. El martes 22 es solo para rezagados. Ambos días hay jornada de mañana y de tarde, con pausa de almuerzo. Completa el lugar en la píldora inferior.">
+  <h2 class="t w a"><small>Proceso 2027 · Instalaciones Sanitarias</small>Fechas de <b>matrícula</b></h2>
+  <div class="abs glass day a" style="top:200px;--d:1">
+    <div class="dt"><span class="lb">MATRÍCULA</span><h3>Viernes 18<span>de diciembre</span></h3></div>
+    <div class="tl" data-tl></div>
+  </div>
+  <div class="abs glass day r a" style="top:470px;--d:2">
+    <div class="dt"><span class="lb">REZAGADOS</span><h3>Martes 22<span>de diciembre</span></h3></div>
+    <div class="tl" data-tl></div>
+  </div>
+  <div class="abs where a" style="--d:3"><div class="pill"><img src="assets/ic-school.png" alt="">Lugar: <b contenteditable="true" data-k="lugar">[completar]</b></div><div class="pill"><img src="assets/ic-memo.png" alt="">Asiste el apoderado con el estudiante</div></div>
+</section>
+
+<!-- 7 CALENDARIO -->
+<section class="slide g3" id="s7" data-notes="<b>Fechas importantes (2 min).</b> Toca cada día marcado para ver el detalle. El lunes 07 es interferiado porque el martes 08 es feriado (Inmaculada Concepción). La inducción del 26 de febrero es para alumnos nuevos.">
+  <h2 class="t a"><small>Diciembre 2026 · Febrero 2027</small>Fechas <b>importantes</b></h2>
+  <div class="abs glass cal a" style="--d:1"><div class="mh"><b>Diciembre 2026</b><span>Toca un día marcado</span></div><div class="grid" id="calG"></div></div>
+  <div class="abs glass det a" style="--d:2" id="calD"></div>
+  <div class="abs glass feb a" style="--d:3" id="feb"><div class="bigd"><b>26</b><span>FEB 2027</span></div><div><h4>Inducción alumnos nuevos</h4><p>Viernes 26 de febrero · 08:30 a 13:00 hrs</p></div></div>
+</section>
+
+<!-- 8 BECA -->
+<section class="slide g4" id="s8" data-notes="<b>Beca de alimentación (2 min).</b> Los estudiantes con beca deben traer dos documentos. Toca cada tarjeta para marcarla y que los apoderados vean la lista completa.">
+  <h2 class="t a"><small>Estudiantes con beca</small>Beca de <b>alimentación</b></h2>
+  <div class="abs glass hero a" style="--d:1"><img src="assets/ic-food.png" alt="Plato con cubiertos"><h3>¿Tiene beca de alimentación?</h3><p>Entonces el estudiante debe traer estos dos documentos.</p></div>
+  <div class="abs list">
+    <div class="glass chk a" style="--d:2"><div class="box">✓</div><img src="assets/ic-page.png" alt=""><div><b>Registro Social de Hogares</b><span>Debe estar vigente.</span></div></div>
+    <div class="glass chk a" style="--d:3"><div class="box">✓</div><img src="assets/ic-id.png" alt=""><div><b>Fotocopia de cédula de identidad</b><span>Del estudiante, por ambos lados.</span></div></div>
+  </div>
+  <div class="abs glass status a" style="--d:4"><span id="bTxt">0 de 2 documentos</span><div class="tr"><div class="fi" id="bFi"></div></div></div>
+</section>
+
+<!-- 9 APORTES -->
+<section class="slide g1" id="s9" data-notes="<b>Aportes económicos (3 min).</b> Ajusta el número de alumnos en la calculadora: divide los $80.000 de la pintura y suma el total aproximado por apoderado. Recalca que agenda y fotografías ($5.000) se pagan el mismo día de la matrícula.">
+  <h2 class="t w a"><small>Al momento de la matrícula</small>Aportes <b>económicos 2027</b></h2>
+  <div class="abs cards">
+    <div class="glass ap a" style="--d:1"><div class="ic"><img src="assets/ic-family.png" alt=""></div><div><b>Cuota inicial Centro de Padres</b><div class="m">$30.000</div><span>Por apoderado</span></div></div>
+    <div class="glass ap a" style="--d:2"><div class="ic"><img src="assets/ic-grad.png" alt=""></div><div><b>Aporte Centro de Alumnos</b><div class="m">$3.000</div><span>Al momento de matricular</span></div></div>
+    <div class="glass ap hl a" style="--d:3"><div class="ic"><img src="assets/ic-camera.png" alt=""></div><div><b>Agenda y fotografías</b><div class="m">$5.000</div><span class="badge">SE PAGA EL DÍA DE LA MATRÍCULA</span></div></div>
+    <div class="glass ap a" style="--d:4"><div class="ic"><img src="assets/ic-paint.png" alt=""></div><div><b>Pintura sala de clases</b><div class="m">$80.000</div><span>Por curso, dividido entre los alumnos</span></div></div>
+  </div>
+  <div class="abs glass calc a" style="--d:5">
+    <h3>Calculadora de aportes<span>¿Cuánto le corresponde a cada apoderado?</span></h3>
+    <div class="nrow"><label>Alumnos del curso</label><button id="nMin">−</button><input type="number" id="nAl" min="1" value="30"><button id="nMas">+</button></div>
+    <div class="eq">$80.000 ÷ <span id="nTxt">30</span> alumnos = <b id="pint">$2.667</b><br><span style="font-size:15px;color:#4a5566">pintura por alumno</span></div>
+    <div class="stack" id="stk"></div>
+    <div class="lgd"><span><i style="background:#1f4f8f"></i>Centro de Padres</span><span><i style="background:#2bb3a6"></i>Centro de Alumnos</span><span><i style="background:#d9643a"></i>Agenda y fotos</span><span><i style="background:#eaa25d"></i>Pintura</span></div>
+    <div class="tot"><span>Total aproximado</span><b id="tot">$40.667</b></div>
+    <small>Suma de los cuatro aportes por estudiante. Valor de pintura redondeado al peso.</small>
+  </div>
+</section>
+
+<!-- 10 CIERRE -->
+<section class="slide g5" id="s10" data-notes="<b>Despedida (2 min).</b> Voltea cada tarjeta. Recalca que el casillero se devuelve esta misma semana y que los textos 2026 se reutilizan en 4° medio. Cierra agradeciendo el apoyo del año y deseando un buen verano.">
+  <img class="abs sun a" src="assets/ic-sun.png" alt="Sol">
+  <h2 class="t w a"><small>Recomendaciones para el verano</small>Antes de <b>despedirnos</b></h2>
+  <div class="abs hint a" style="--d:5">Clic para voltear</div>
+  <div class="abs grid3">
+    <div class="flip a" style="--d:1"><div class="inner"><div class="face front"><div class="ic"><img src="assets/ic-unlock.png" alt=""></div><div class="lb">ESTA SEMANA</div><h3>Devolver el casillero</h3></div>
+      <div class="face back c1"><ul><li>En buen estado</li><li>Vacío</li><li>Abierto, sin candado</li></ul></div></div></div>
+    <div class="flip a" style="--d:2"><div class="inner"><div class="face front"><div class="ic"><img src="assets/ic-books.png" alt=""></div><div class="lb">PARA 2027</div><h3>Guardar los textos escolares</h3></div>
+      <div class="face back c2"><p>Los textos de este año 2026 se usarán el próximo año en 4° medio. ¡Cuídenlos!</p></div></div></div>
+    <div class="flip a" style="--d:3"><div class="inner"><div class="face front"><div class="ic"><img src="assets/ic-hand.png" alt=""></div><div class="lb">VERANO</div><h3>Cuidarse mucho</h3></div>
+      <div class="face back c3"><p>Disfrutar las vacaciones con responsabilidad y no involucrarse en problemas.</p></div></div></div>
+  </div>
+  <div class="abs thanks a" style="--d:4">¡Gracias y felices vacaciones!<span>Nos vemos en 4° medio · 2027</span></div>
+</section>
+
+</div>
+<img id="brand" src="assets/logo-insta.png" alt="Insta. Family, especialidad Instalaciones Sanitarias">
+</div>
+
+<div id="notes"></div><div id="progress"></div>
+<div id="ui"><button id="bNotes">Notas</button><button id="bFull">⛶</button><button id="bPrev">◀</button><span id="counter"></span><button id="bNext">▶</button></div>
+<div id="rot" class="on"><div class="ph"></div><b>Gira tu celular para ver la presentación</b><button id="rotOk">Ver igual</button></div>
+<input type="file" id="fileIn" accept="image/*" style="display:none">
+
+<script>
+/* almacenamiento */
+const KEY='reunion3E-2026';let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-CL');
+
+/* textos editables */
+document.querySelectorAll('[contenteditable][data-k]').forEach(el=>{const k=el.dataset.k;if(S[k])el.textContent=S[k];
+ el.addEventListener('input',()=>{S[k]=el.textContent;save()});el.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();el.blur()}})});
+
+/* fotos */
+const fileIn=document.getElementById('fileIn');let photoKey=null;
+function drawPh(el){const k=el.dataset.photo;el.innerHTML=S['img_'+k]?`<img class="pic" src="${S['img_'+k]}" alt="">`:'<img class="ph0" src="assets/ic-camera.png" alt=""><span class="ph1">CARGAR FOTO</span>'}
+document.querySelectorAll('[data-photo]').forEach(el=>{drawPh(el);el.onclick=()=>{photoKey=el.dataset.photo;fileIn.value='';fileIn.click()}});
+fileIn.onchange=()=>{const f=fileIn.files[0];if(!f||!photoKey)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+ const M=520,s=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ S['img_'+photoKey]=c.toDataURL('image/jpeg',.82);save();document.querySelectorAll(`[data-photo="${photoKey}"]`).forEach(drawPh)};im.src=r.result};r.readAsDataURL(f)};
+
+/* burbujas */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.querySelectorAll('.slide').forEach((s,k)=>{for(let i=0;i<7;i++){const b=document.createElement('div');b.className='bub';const z=8+((i*7+k*3)%22);
+ b.style.cssText=`width:${z}px;height:${z}px;left:${(i*233+k*97)%1600}px;top:${900+((i*53)%120)}px;animation-duration:${14+(i*5+k)%12}s;animation-delay:${-((i*3+k)%14)}s`;s.prepend(b)}});
+
+/* navegación */
+const slides=[...document.querySelectorAll('.slide')];let cur=0;const stage=document.getElementById('stage');
+function fit(){stage.style.transform='scale('+Math.min(innerWidth/1600,innerHeight/900)+')'}addEventListener('resize',fit);fit();
+const notes=document.getElementById('notes');
+function show(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+ document.getElementById('counter').textContent=(cur+1)+' / '+slides.length;document.getElementById('progress').style.width=((cur+1)/slides.length*100)+'%';
+ notes.innerHTML=slides[cur].dataset.notes||'';document.getElementById('brand').classList.toggle('hide',cur===0);if(slides[cur].id==='s3')renderStats(true);
+ try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}}
+document.getElementById('bNext').onclick=()=>show(cur+1);document.getElementById('bPrev').onclick=()=>show(cur-1);
+document.getElementById('bNotes').onclick=()=>notes.classList.toggle('show');
+function full(){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen()}catch(e){}}
+document.getElementById('bFull').onclick=full;
+addEventListener('keydown',e=>{if(e.target.isContentEditable||e.target.tagName==='INPUT')return;
+ if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(cur-1)}
+ else if(/^[nN]$/.test(e.key))notes.classList.toggle('show');else if(/^[fF]$/.test(e.key))full();else if(e.key==='Escape')document.getElementById('editor').classList.remove('show')});
+
+/* S2 pauta */
+const PA=[['01','Estadísticas del curso','Promedios y rendimiento','chart',2],['02','Cuadro de honor','Mejores promedios y asistencia','trophy',3],['03','Uniforme 2027','Nuevo uniforme varones','shirt',4],
+ ['04','Matrícula 2027','18 y 22 de diciembre','memo',5],['05','Fechas importantes','Diciembre y febrero','cal',6],['06','Beca de alimentación','Documentos a traer','food',7],['07','Aportes económicos','Centro de padres y más','money',8],['08','Despedida','Recomendaciones de verano','sun',9]];
+const PP=[[40,262],[400,262],[760,262],[1120,262],[1150,532],[790,532],[430,532],[70,532]];
+const nodes=document.getElementById('nodes');
+PA.forEach((p,i)=>{const d=document.createElement('div');d.className='node a';d.style.cssText=`left:${PP[i][0]}px;top:${PP[i][1]}px;--d:${i+1}`;
+ d.innerHTML=`<div class="ic"><img src="assets/ic-${p[3]}.png" alt=""></div><div class="card"><div class="n">${p[0]}</div><div class="es">${p[1]}</div><div class="p">${p[2]}</div></div>`;d.onclick=()=>show(p[4]);nodes.appendChild(d)});
+
+/* S3 estadísticas */
+const num=v=>{if(v===undefined||v===null||v==='')return null;const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
+function countUp(el,to,dec,suf){const t0=performance.now(),D=1100;function f(t){const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=(to*e).toLocaleString('es-CL',{minimumFractionDigits:dec,maximumFractionDigits:dec})+(suf||'');if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function renderStats(anim){const st=S.stats||{};const tot=num(st.tot),pro=num(st.pro),rep=num(st.rep);
+ const pct=tot&&pro!==null?Math.round(pro/tot*100):null;
+ const V={pc:num(st.pc),pb:num(st.pb),pro,rep,asi:num(st.asi),pct};
+ document.querySelectorAll('#s3 [data-v]').forEach(el=>{const v=V[el.dataset.v],dec=+(el.dataset.dec||0),suf=el.dataset.suf||'';
+  if(v===null){el.textContent='—';return}if(anim)countUp(el,v,dec,suf);else el.textContent=v.toLocaleString('es-CL',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf});
+ document.getElementById('ofTot').textContent='de '+(tot===null?'—':tot)+' alumnos';
+ const C=704;const fp=tot&&pro!==null?pro/tot:0,fr=tot&&rep!==null?rep/tot:0;
+ const dP=document.getElementById('dPro'),dR=document.getElementById('dRep');
+ if(anim){dP.style.strokeDasharray='0 '+C;dR.style.strokeDasharray='0 '+C}
+ setTimeout(()=>{dP.style.strokeDasharray=(fp*C)+' '+C;dR.style.strokeDasharray=((fp+fr)*C)+' '+C},anim?300:0);
+ document.getElementById('dPct').textContent=pct===null?'—':pct+'%';
+ const pos=v=>((Math.min(7,Math.max(1,v))-1)/6*100)+'%';
+ const mC=document.getElementById('mkC'),mL=document.getElementById('mkL');
+ mC.textContent='Curso '+(V.pc===null?'—':V.pc.toLocaleString('es-CL',{minimumFractionDigits:1}));mL.textContent='Más bajo '+(V.pb===null?'—':V.pb.toLocaleString('es-CL',{minimumFractionDigits:1}));
+ if(anim){mC.style.left='0%';mL.style.left='0%'}setTimeout(()=>{mC.style.left=V.pc===null?'50%':pos(V.pc);mL.style.left=V.pb===null?'50%':pos(V.pb)},anim?300:0)}
+const ed=document.getElementById('editor');const EF={tot:'eTot',pro:'ePro',rep:'eRep',asi:'eAsi',pc:'ePc',pb:'ePb'};
+document.getElementById('bEdit').onclick=()=>{const st=S.stats||{};for(const k in EF)document.getElementById(EF[k]).value=st[k]||'';ed.classList.add('show')};
+document.getElementById('eNo').onclick=()=>ed.classList.remove('show');
+document.getElementById('eOk').onclick=()=>{const st={};for(const k in EF)st[k]=document.getElementById(EF[k]).value.trim();S.stats=st;save();ed.classList.remove('show');renderStats(true)};
+renderStats(false);
+
+/* S5 uniforme */
+const U=[['Polera / camisa','shirt','Polera manga corta, cuello piqué, color azul marino, con la insignia de la escuela en el pecho.'],['Polerón / parka','coat','[Completar: color y modelo]'],['Pantalón','jeans','[Completar: color, tela y corte]'],['Calzado','shoe','[Completar: zapato o zapatilla, color]']];
+let ui=0;const uDet=document.getElementById('uDet'),uDots=document.getElementById('uDots'),uChips=document.getElementById('uChips');
+U.forEach((u,i)=>{const d=document.createElement('i');d.onclick=()=>selU(i);uDots.appendChild(d);const b=document.createElement('button');b.textContent=u[0];b.onclick=()=>selU(i);uChips.appendChild(b)});
+document.querySelectorAll('#s5 .hot').forEach(h=>h.addEventListener('click',()=>selU(+h.dataset.h)));
+uDet.addEventListener('input',()=>{S['u'+ui]=uDet.textContent;save()});
+function selU(i){ui=i;document.getElementById('uImg').src='assets/ic-'+U[i][1]+'.png';document.getElementById('uTt').textContent=U[i][0];document.getElementById('uLb').textContent='PRENDA '+(i+1)+' DE 4';
+ uDet.textContent=S['u'+i]||U[i][2];[...uDots.children].forEach((d,k)=>d.classList.toggle('on',k===i));[...uChips.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+ const box=document.getElementById('uInfo');box.classList.toggle('wp',i===0);document.getElementById('uPolo').classList.toggle('off',i!==0);box.animate([{transform:'scale(.97)',opacity:.6},{transform:'none',opacity:1}],{duration:300})}
+selU(0);
+
+/* S6 líneas de tiempo */
+const H0=8,H1=17.5,X=h=>((h-H0)/(H1-H0)*100)+'%';
+document.querySelectorAll('[data-tl]').forEach(tl=>{let h='<div class="axis"></div>';
+ for(let t=8;t<=17;t++)h+=`<div class="h" style="left:${X(t)}">${String(t).padStart(2,'0')}:00</div>`;
+ h+=`<div class="blk" style="left:${X(8.5)};width:calc(${X(12.5)} - ${X(8.5)})">08:30 a 12:30</div>`;
+ h+=`<div class="lunch" style="left:${X(13.25)}">almuerzo</div>`;
+ h+=`<div class="blk" style="left:${X(14)};width:calc(${X(16.5)} - ${X(14)})">14:00 a 16:30</div>`;
+ h+=`<div class="tg" style="left:${X(8.5)}"><img src="assets/ic-sun.png" alt="">Mañana</div><div class="tg" style="left:${X(14)}"><img src="assets/ic-clock.png" alt="">Tarde</div>`;tl.innerHTML=h});
+
+/* S7 calendario */
+const EV={7:['#d64541','CERRADO','Lunes 07 de diciembre','Escuela cerrada','La escuela estará cerrada por interferiado.','noentry'],
+ 15:['#eaa25d','HASTA 10:30','Martes 15 de diciembre','Atención reducida','Ese día la atención es solo hasta las 10:30 hrs.','clock'],
+ 18:['#2bb3a6','MATRÍCULA','Viernes 18 de diciembre','Matrícula Instalaciones Sanitarias','08:30 a 12:30 hrs y 14:00 a 16:30 hrs.','memo'],
+ 22:['#d9643a','REZAGADOS','Martes 22 de diciembre','Matrícula de rezagados','08:30 a 12:30 hrs y 14:00 a 16:30 hrs.','cal']};
+const FEB=['#2A8C61','','Viernes 26 de febrero 2027','Inducción alumnos nuevos','De 08:30 a 13:00 hrs.','wave'];
+const cg=document.getElementById('calG'),cd=document.getElementById('calD');
+cg.innerHTML=['LUN','MAR','MIÉ','JUE','VIE','SÁB','DOM'].map(d=>`<div class="wd">${d}</div>`).join('')+'<div class="d we"></div>';
+for(let d=1;d<=31;d++){const dow=(d)%7;const we=(dow===5||dow===6);const e=EV[d];
+ cg.innerHTML+=e?`<div class="d ev" data-day="${d}" style="background:${e[0]}">${d}<small>${e[1]}</small></div>`:`<div class="d${we?' we':''}">${d}</div>`}
+function selD(d){const e=d==='feb'?FEB:EV[d];cg.querySelectorAll('.ev').forEach(x=>x.classList.toggle('on',x.dataset.day==d));
+ cd.innerHTML=`<div class="top"><div><div class="lb" style="color:${e[0]}">${e[2].toUpperCase()}</div><h3>${e[3]}</h3></div><div class="ic"><img src="assets/ic-${e[5]}.png" alt=""></div></div><p>${e[4]}</p>`;
+ cd.animate([{transform:'translateY(10px)',opacity:.4},{transform:'none',opacity:1}],{duration:300})}
+cg.querySelectorAll('.ev').forEach(x=>x.onclick=()=>selD(+x.dataset.day));document.getElementById('feb').onclick=()=>selD('feb');selD(18);
+
+/* S8 beca */
+const chks=[...document.querySelectorAll('#s8 .chk')];
+function bUp(){const n=chks.filter(c=>c.classList.contains('on')).length;document.getElementById('bTxt').textContent=n===2?'¡Listo! 2 de 2 documentos':n+' de 2 documentos';document.getElementById('bFi').style.width=(n/2*100)+'%'}
+chks.forEach(c=>c.onclick=()=>{c.classList.toggle('on');bUp()});bUp();
+
+/* S9 calculadora */
+const nAl=document.getElementById('nAl');if(S.nAl)nAl.value=S.nAl;
+function calc(){let n=Math.max(1,parseInt(nAl.value)||1);nAl.value=n;S.nAl=n;save();const p=80000/n,T=30000+3000+5000+p;
+ document.getElementById('nTxt').textContent=n;document.getElementById('pint').textContent=fmt(p);document.getElementById('tot').textContent=fmt(T);
+ const P=[[30000,'#1f4f8f'],[3000,'#2bb3a6'],[5000,'#d9643a'],[p,'#eaa25d']];document.getElementById('stk').innerHTML=P.map(x=>`<div style="width:${x[0]/T*100}%;background:${x[1]}"></div>`).join('')}
+nAl.oninput=calc;document.getElementById('nMin').onclick=()=>{nAl.value=(+nAl.value||1)-1;calc()};document.getElementById('nMas').onclick=()=>{nAl.value=(+nAl.value||0)+1;calc()};calc();
+
+/* S10 flips */
+document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+
+/* móvil */
+document.getElementById('rotOk').onclick=()=>document.getElementById('rot').classList.remove('on');
+let tx=null,ty=null;
+addEventListener('touchstart',e=>{if(e.touches.length===1){tx=e.touches[0].clientX;ty=e.touches[0].clientY}},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
+ if(e.target.closest('input,.flip,[contenteditable],#editor'))return;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){show(cur+(dx<0?1:-1))}},{passive:true});
+const h=parseInt((location.hash||'').replace('#s',''));show(isNaN(h)?0:h-1);
+</script>
+</body>
+</html>
