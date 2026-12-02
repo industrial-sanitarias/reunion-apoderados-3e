@@ -580,8 +580,11 @@ h2.t.w{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.25)}h2.t.w small{color:#d9f
 <script>
 /* almacenamiento */
 const KEY='reunion3E-2026';let S={};
-try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
-if(!Object.keys(S).length){fetch('datos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Object.keys(d).length){try{localStorage.setItem(KEY,JSON.stringify(d));location.reload()}catch(e){}}}).catch(()=>{})}
+let D={};try{const x=new XMLHttpRequest();x.open('GET','datos.json?t='+Date.now(),false);x.send();if(x.status===200){const j=JSON.parse(x.responseText);if(j&&typeof j==='object')D=j}}catch(e){}
+let L={};try{L=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){L={}}
+const DV=String(JSON.stringify(D).length);let LV=null;try{LV=localStorage.getItem(KEY+'-v')}catch(e){}
+S=(LV===DV)?Object.assign({},D,L):Object.assign({},L,D);
+try{localStorage.setItem(KEY+'-v',DV)}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const fmt=n=>'$'+Math.round(n).toLocaleString('es-CL');
 
